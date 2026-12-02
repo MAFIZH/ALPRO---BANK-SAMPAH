@@ -5,7 +5,6 @@ using namespace std;
 
 enum JenisSampah { PLASTIK = 1, KERTAS, LOGAM, KACA };
 
-// satu setoran catet satu satuan (milih KG/Gram)
 union Berat {
     double kg;
     int gram;
@@ -19,7 +18,6 @@ struct Transaksi {
     double total;
 };
 
-// ARRAY: harga per kg (indeks 0 tidak dipakai)
 const double HARGA[5] = {0, 2000, 1500, 4000, 500};
 const int MAKS = 100;
 
@@ -42,7 +40,7 @@ void tampilHarga() {
     for (int i = 1; i <= 4; i++) {
         cout << i << ". " << left << setw(8) << namaJenis((JenisSampah)i)
             << ": Rp " << fixed << setprecision(0) << HARGA[i] << endl;
-    }
+    } 
 }
 
 void tampilLaporan(Transaksi data[], int n) {
@@ -119,9 +117,8 @@ int main() {
                 cout << "Input tidak valid! Masukkan angka 1 sampai 2." << endl;
         } while (satuan < 1 || satuan > 2);
 
-        // Konversi sesuai satuan yang dipilih
         if (satuan == 1) {
-            b.kg = bacaAngka("Berat (kg): ");
+            b.kg = bacaAngka("Berat (kg): "); 
             t.beratKg = b.kg;
         } else {
             b.gram = (int)bacaAngka("Berat (gram): ");
