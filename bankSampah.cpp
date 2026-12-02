@@ -5,6 +5,7 @@ using namespace std;
 
 enum JenisSampah { PLASTIK = 1, KERTAS, LOGAM, KACA };
 
+// satu setoran catet satu satuan (milih KG/Gram)
 union Berat {
     double kg;
     int gram;
@@ -18,6 +19,7 @@ struct Transaksi {
     double total;
 };
 
+// ARRAY harga per kg
 const double HARGA[5] = {0, 2000, 1500, 4000, 500};
 const int MAKS = 100;
 
